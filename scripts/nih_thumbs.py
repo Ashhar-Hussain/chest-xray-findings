@@ -34,26 +34,36 @@ def main():
     ap.add_argument("--images", default=None, help="local folder with the NIH PNGs (default: read the HF zips)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--save-every", type=int, default=1000)
+    ap.add_argument("--skip-no-finding", action="store_true",
+                    help="skip images NIH labels 'No Finding' (ChestX-Det has none of them)")
     a = ap.parse_args()
     names = [l.strip() for l in open(os.path.join(a.meta, a.list)) if l.strip()]
+    if a.skip_no_finding:
+        import csv
+        nf = {r["Image Index"] for r in csv.DictReader(open(os.path.join(a.meta, "Data_Entry_2017_v2020.csv")))
+              if r["Finding Labels"] == "No Finding"}
+        names = [n for n in names if n not in nf]
     done_names, done = [], []
     if os.path.exists(a.out):
         z = np.load(a.out)
         done_names, done = list(z["names"]), list(z["thumbs"])
         print("resuming after", len(done_names), "images", flush=True)
-    if len(done_names) >= len(names):
+    seen = set(done_names)
+    todo = [n for n in names if n not in seen]
+    if not todo:
         print("all", len(names), "thumbnails already made", flush=True)
         return
     read = (lambda n: open(os.path.join(a.images, n), "rb").read()) if a.images else remote_reader()
     t0 = time.time()
-    for i in range(len(done_names), len(names)):
-        done.append(thumb(Image.open(io.BytesIO(read(names[i])))))
-        done_names.append(names[i])
-        if (i + 1) % a.save_every == 0 or i + 1 == len(names):
+    for i, n in enumerate(todo):
+        done.append(thumb(Image.open(io.BytesIO(read(n)))))
+        done_names.append(n)
+        if (i + 1) % a.save_every == 0 or i + 1 == len(todo):
             tmp = a.out + ".tmp.npz"
             np.savez(tmp, names=np.array(done_names), thumbs=np.stack(done))
             os.replace(tmp, a.out)
-            print(f"{i + 1}/{len(names)} images, {(time.time() - t0) / 60:.1f} min", flush=True)
+            print(f"{i + 1}/{len(todo)} new images ({len(done_names)} in all), {(time.time() - t0) / 60:.1f} min",
+                  flush=True)
 
 
 if __name__ == "__main__":
