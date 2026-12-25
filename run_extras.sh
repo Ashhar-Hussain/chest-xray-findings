@@ -11,8 +11,11 @@ mkdir -p results/subsets
 
 [ -f results/external.json ] || $PY -u scripts/external_baseline.py --cache $CACHE --detections results/test_detections.jsonl --out results/external.json
 [ -f $CACHE/nih_bbox_512.npy ] || $PY -u scripts/fetch_nih_bbox.py --meta $NIHMETA --out $CACHE
-$PY -u scripts/nih_thumbs.py --meta $NIHMETA --list test_list.txt --skip-no-finding --out $CACHE/nih_test_thumbs.npz
-[ -f results/chestxdet_to_nih.csv ] || $PY -u scripts/map_to_nih.py --cache $CACHE --thumbs $CACHE/nih_test_thumbs.npz --meta $NIHMETA --out results/chestxdet_to_nih.csv
+if [ ! -f results/chestxdet_to_nih.csv ]; then
+  $PY -u scripts/nih_thumbs.py --meta $NIHMETA --list test_list.txt --skip-no-finding --out $CACHE/nih_test_thumbs.npz
+  $PY -u scripts/nih_thumbs_parquet.py --splits train validation --out $CACHE/nih_trainval_thumbs.npz --workdir $CACHE/nih320
+  $PY -u scripts/map_to_nih.py --cache $CACHE --thumbs $CACHE/nih_test_thumbs.npz $CACHE/nih_trainval_thumbs.npz --meta $NIHMETA --out results/chestxdet_to_nih.csv
+fi
 [ -f results/patients_labels.json ] || $PY -u scripts/patients_and_labels.py --cache $CACHE --map results/chestxdet_to_nih.csv --out results/patients_labels.json --subsets results/subsets
 
 EV="$PY -u scripts/evaluate.py --cache $CACHE --detections results/test_detections.jsonl --patients results/chestxdet_to_nih.csv"
