@@ -69,7 +69,7 @@ ChestX-Det: 3,578 frontal radiographs from NIH ChestX-ray14 (1024 x 1024, 8-bit)
 - **Class imbalance:** repeat-factor sampling (Gupta et al., LVIS, CVPR 2019): an image is repeated max(1, sqrt(0.3 / f)) times per epoch, where f is the share of training images with its rarest finding, so masses and pneumothoraces are seen two to three times as often as consolidations.
 - **Augmentation:** gamma, contrast and brightness only. No horizontal flips: left and right matter on a chest radiograph (the heart, the side of an effusion).
 - **Training:** 5 epochs of SGD (momentum 0.9, learning rate 0.01 with warm-up and cosine decay, batch 4); a checkpoint after every epoch and parameters and losses logged to MLflow.
-- **Evaluation** (`scripts/evaluate.py`): AP at IoU 0.5 and 0.3 per finding; FROC, the sensitivity per box at 1/8 to 8 false positives per image over all 553 test images (a hit at IoU 0.3), and its mean (CPM); image-level AUC from the highest score of each finding; the sensitivity at one false positive per image and the false positives needed for 80% sensitivity; 95% bootstrap intervals (1,000 resamples) over patients, using the patient IDs recovered below, so that images of one patient are drawn together.
+- **Evaluation** (`scripts/evaluate.py`): AP at IoU 0.5 and 0.3 per finding; FROC, the sensitivity per box at 1/8 to 8 false positives per image over all 553 test images (a hit at IoU 0.3), and its mean (CPM); image-level AUC from the highest score of each finding; the sensitivity at one false positive per image and the false positives needed for 80% sensitivity; 95% bootstrap intervals (1,000 resamples) over patients, using the patient IDs recovered above, so that images of one patient are drawn together.
 
 ## DICOM
 
