@@ -1,0 +1,8 @@
+__pycache__/
+runs/
+mlruns/
+cache/
+*.npy
+*.pt
+results/*.done
+results/*.log
