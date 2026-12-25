@@ -66,12 +66,18 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--boot", type=int, default=1000)
+    ap.add_argument("--train-cache", default=None,
+                    help="cache folder whose train split the detector learned from (default: ChestX-Det's official split)")
     a = ap.parse_args()
 
     imgs = np.load(os.path.join(a.cache, f"nih_bbox_{a.size}.npy"), mmap_mode="r")
     nih = json.load(open(os.path.join(a.cache, f"nih_bbox_{a.size}.json")))["images"]
     cmap = [r for r in csv.DictReader(open(a.map)) if r["nih_image"]]
-    train_patients = {int(r["patient_id"]) for r in cmap if r["split"] == "train"}
+    if a.train_cache:
+        ids = {x["image_id"] for x in json.load(open(os.path.join(a.train_cache, f"train_{a.size}.json")))["images"]}
+        train_patients = {int(r["patient_id"]) for r in cmap if r["image_id"] in ids}
+    else:
+        train_patients = {int(r["patient_id"]) for r in cmap if r["split"] == "train"}
     in_chestxdet = {r["nih_image"]: r for r in cmap}
     metrics = json.load(open(a.metrics))["classes"]
     res = {"nih_images": len(nih)}
