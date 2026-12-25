@@ -122,6 +122,23 @@ def test_round_trip_through_a_file(tmp_path=None):
     assert r.image[0, 0] > r.image[-1, -1]            # MONOCHROME1: the low stored value is the bright one
 
 
+def test_real_agfa_cr_matches_pydicom():
+    """Three real computed radiography files from an Agfa CR system (shipped with pydicom; MONOCHROME1, 12-bit,
+    rescale slope and intercept, a window): the output must equal pydicom's own modality and VOI LUT functions."""
+    from pydicom.data import get_testdata_files
+    from pydicom.pixels import apply_modality_lut, apply_voi_lut
+    files = [f for f in get_testdata_files() if os.path.basename(f) in ("6154", "6247", "6278")]
+    assert len(files) == 3
+    for f in files:
+        ds = pydicom.dcmread(f)
+        assert ds.Modality == "CR" and ds.PhotometricInterpretation == "MONOCHROME1"
+        v = apply_voi_lut(apply_modality_lut(ds.pixel_array, ds), ds, index=0)
+        lo = float(ds.RescaleIntercept)                                   # pydicom's output range for a window
+        hi = (2 ** ds.BitsStored - 1) * float(ds.RescaleSlope) + lo
+        ref = 1.0 - (v - lo) / (hi - lo)                                   # MONOCHROME1: invert
+        assert np.allclose(read_radiograph(f).image, ref, atol=1e-6)
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):
