@@ -1,8 +1,53 @@
-# Chest X-ray findings: a detector trained on a CPU, and the evaluation a product would need
+# Chest X-ray findings: a detector trained on a CPU, and the checks a clinical product needs
 
-A detector for 13 thoracic findings on frontal chest radiographs, trained on [ChestX-Det](https://github.com/Deepwise-AILab/ChestX-Det-Dataset) on an ordinary 2-core CPU, and evaluated the way a clinical product has to be: per finding, with the trade-off between sensitivity and false positives per image (FROC), with bootstrap intervals, and with the limits of the data stated. A DICOM reader with tests is included, because real radiographs arrive as DICOM, not as PNG.
+A detector for 13 thoracic findings on frontal chest radiographs, trained on [ChestX-Det](https://github.com/Deepwise-AILab/ChestX-Det-Dataset) on an ordinary 2-core CPU, and evaluated the way a clinical product has to be: per finding, with the trade-off between sensitivity and false positives per image (FROC), with bootstrap intervals by patient, and with the limits of the data measured rather than assumed. A DICOM reader with tests is included, because real radiographs arrive as DICOM, not as PNG.
+
+On the way it found two problems with the benchmark itself. **ChestX-Det's official test set shares patients with its training set:** 379 of the 553 test images (69%) belong to patients who also have images in training, and one radiograph is in both splits. And **labels mined from radiology reports agree poorly with the radiologists' boxes** on the same images (Cohen's kappa 0.05 to 0.46). Both were measured by matching every ChestX-Det image back to its NIH ChestX-ray14 file; the mapping is shared here, so others can split by patient.
 
 RESULTS_PLACEHOLDER
+
+## The test set shares patients with the training set
+
+ChestX-Det renamed its images (36199.png, 36200.png and so on) and ships no patient IDs, so its split cannot be checked by patient from its own files. But every image is an NIH ChestX-ray14 image, and NIH's file names carry the patient and the visit (`00000820_015.png`: patient 820, follow-up 15). [`scripts/map_to_nih.py`](scripts/map_to_nih.py) compares a 32 x 32 thumbnail of each ChestX-Det image with thumbnails of all 112,120 NIH images: every one of the 3,578 images has an NIH match at a correlation of 0.9998 or more, while every other image stays at or below 0.987. As a check the matching did not use, ChestX-Det's numbers rise in the order of NIH's file names for 3,570 of the 3,577 consecutive pairs. The result, [`results/chestxdet_to_nih.csv`](results/chestxdet_to_nih.csv), gives each ChestX-Det image its NIH file, patient, follow-up number, view (PA or AP), age, sex and the labels NIH mined from its report.
+
+| | Training split | Test split |
+| --- | --- | --- |
+| Images | 3,025 | 553 |
+| Patients | 1,530 | 438 |
+| Test patients who also have training images | | **275** |
+| Test images of those patients | | **379 (69%)** |
+| Test images of new patients | | 174 |
+| PA / AP views | 2,091 / 934 | 375 / 178 |
+
+- **Patients repeat.** The 3,578 images come from 1,693 patients; 658 of them have more than one image (up to 24). A model that has seen another radiograph of the same patient, often with the same chronic finding in the same place, is partly being tested on memory.
+- **One radiograph is in both splits.** ChestX-Det 41520 (training) and 41518 (test) are pixel-identical: NIH stores the image twice, as follow-ups 15 and 16 of patient 820. The radiologists annotated the two copies differently: 5 boxes on the training copy, 8 on the test copy, with two nodules and a second fracture that only the test copy has.
+- **The images mix NIH's own splits:** 685 come from NIH's official test list and 2,893 from its train/val list. Any model pretrained on NIH ChestX-ray14 has probably seen ChestX-Det test images, which is why the outside reference below uses only models trained at other hospitals.
+
+So results on the official split are reported twice below: for all test images, and for the 174 test images of patients the model never saw; and the same detector is trained again on a split that keeps every patient on one side ([`scripts/patient_split.py`](scripts/patient_split.py)).
+
+## Two sources of labels for the same images
+
+NIH's labels were mined from the radiology reports by a text program; ChestX-Det's are boxes that radiologists drew on the image. For the 10 findings both use, on all 3,578 images ([`scripts/patients_and_labels.py`](scripts/patients_and_labels.py); intervals from a bootstrap over the 1,693 patients):
+
+| Finding | Box and report | Box only | Report only | Cohen's kappa | Report label finds a boxed finding | Report label confirmed by a box |
+| --- | --- | --- | --- | --- | --- | --- |
+| Atelectasis | 170 | 127 | 598 | 0.23 (0.18 to 0.27) | 57% (50-64) | 22% (18-26) |
+| Cardiomegaly | 70 | 223 | 40 | 0.32 (0.25 to 0.39) | 24% (18-30) | 64% (53-74) |
+| Consolidation | 257 | 1385 | 142 | 0.09 (0.06 to 0.12) | 16% (14-18) | 64% (58-70) |
+| Effusion | 595 | 846 | 183 | 0.35 (0.32 to 0.39) | 41% (38-45) | 76% (72-80) |
+| Emphysema | 12 | 164 | 102 | 0.05 (-0.01 to 0.10) | 7% (2-12) | 11% (4-18) |
+| Fibrosis | 107 | 393 | 217 | 0.17 (0.12 to 0.22) | 21% (17-26) | 33% (27-39) |
+| Mass | 83 | 65 | 307 | 0.26 (0.19 to 0.34) | 56% (44-67) | 21% (16-27) |
+| Nodule | 175 | 217 | 413 | 0.26 (0.21 to 0.31) | 45% (39-50) | 30% (25-35) |
+| Pleural Thickening | 142 | 357 | 269 | 0.21 (0.16 to 0.27) | 28% (23-34) | 35% (28-41) |
+| Pneumothorax | 151 | 38 | 269 | 0.46 (0.38 to 0.53) | 80% (72-87) | 36% (29-43) |
+
+- Agreement is low for every finding: kappa 0.05 to 0.46, where 1 is perfect and 0 is chance.
+- **The two sources fail in different directions.** Reports mention atelectasis, nodules, masses and pneumothorax far more often than the radiologists boxed them (a report label is confirmed by a box only 21 to 36% of the time). For consolidation, effusion and cardiomegaly it is the other way round: the radiologists boxed many more than the reports name (the report label finds only 16 to 41% of the boxed findings).
+- None of these 3,578 images is labelled "No Finding" by NIH, yet 611 have no radiologist box: ChestX-Det chose images whose reports mention something, and for 611 of them the radiologists saw none of the 13 findings.
+
+Report-mined labels are what most large chest X-ray datasets offer. Training on them is training on a second, noisier reader, so the noise is worth measuring before it is trusted.
+
 
 ## Data
 
@@ -22,7 +67,7 @@ ChestX-Det: 3,578 frontal radiographs from NIH ChestX-ray14 (1024 x 1024, 8-bit)
 
 ## Limitations
 
-- ChestX-Det has no patient IDs, so the official train and test splits may share patients, and the bootstrap treats images as independent. With patient IDs, the split and the bootstrap should both be by patient.
+- Patient IDs come from matching images to NIH's files. The match is exact for all 3,578 images, but it relies on NIH's file names: two NIH files can hold the same radiograph (one such pair is in ChestX-Det), so a patient could in principle appear under two IDs. Intervals are by patient throughout.
 - The images are 8-bit PNGs already windowed by NIH, so the DICOM code is tested on files written for the tests, not on this dataset.
 - Labels are the radiologists' merged boxes; reader agreement cannot be measured from this release.
 - One small model trained for 5 epochs on a CPU at half resolution: a baseline, not a product model. Small findings (nodules, calcifications, fractures) suffer most at 512 x 512.
@@ -33,8 +78,13 @@ ChestX-Det: 3,578 frontal radiographs from NIH ChestX-ray14 (1024 x 1024, 8-bit)
 pip install -r requirements.txt
 python -m cxr.data --root CHESTX_DET_DIR --out cache --size 512     # decode and resize once
 ./run_all.sh                                                       # train, predict, evaluate; resumable
-python tests/test_dicom.py                                         # or: python -m pytest tests
+NIHMETA=NIH_METADATA_DIR ./run_extras.sh      # NIH mapping, patients and views, report labels, NIH boxes, outside models
+./run_patient_split.sh                        # the same detector on a patient-disjoint split
+python scripts/report.py                      # the tables of this README, from results/
+python tests/test_dicom.py                    # or: python -m pytest tests
 ```
+
+`NIH_METADATA_DIR` holds `Data_Entry_2017_v2020.csv`, `BBox_List_2017.csv`, `test_list.txt` and `train_val_list.txt` from NIH ChestX-ray14. The NIH images themselves are read straight from the archives (the official ones, or the copies on the Hugging Face Hub) and never stored, apart from the 880 images with NIH boxes.
 
 ## Licences
 
