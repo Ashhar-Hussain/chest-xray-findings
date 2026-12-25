@@ -53,6 +53,17 @@ def main():
                 print(summary_line(r, label))
         print()
 
+    new, shared = load("metrics_test_new_patients.json"), load("metrics_test_shared_patients.json")
+    if m and new and shared:
+        print("### Per finding: test images of new patients against patients also in training (AP@0.5, test boxes)\n")
+        print("| Finding | All test images | New patients | Patients also in training |")
+        print("| --- | --- | --- | --- |")
+        for name, r in sorted(m["classes"].items(), key=lambda kv: -kv[1]["test_boxes"]):
+            a, b = new["classes"][name], shared["classes"][name]
+            print(f"| {name} | {r['ap50']:.3f} ({r['test_boxes']}) | {a['ap50']:.3f} ({a['test_boxes']}) | "
+                  f"{b['ap50']:.3f} ({b['test_boxes']}) |")
+        print()
+
     ps = load("patient_split/test_metrics.json")
     if ps:
         print("### Patient-disjoint split, same detector and training\n")
@@ -101,14 +112,18 @@ def main():
                 print(f"| {c} | {o['nih_boxes']} | {o['chestxdet_marks_same_finding']} | {mi} | {o['iou_at_least_0.3']} |")
             print()
 
-    for tag, f in (("official split", "external.json"), ("patient-disjoint split", "patient_split/external.json")):
+    for tag, f in (("official split, all test images", "external.json"),
+                   ("official split, test images of new patients", "external_new_patients.json"),
+                   ("patient-disjoint split", "patient_split/external.json")):
         ex = load(f)
         if not ex:
             continue
         names = list(ex["models"])
+        shown = {"padchest": "PadChest", "mimic": "MIMIC-CXR", "chexpert": "CheXpert"}
         print(f"### Classifiers trained at other hospitals, {tag} ({ex['n_images']} test images; image AUC; "
-              "in brackets the detector minus the classifier, 95% interval)\n")
-        print("| Finding | Test images with it | Detector | " + " | ".join(names) + " |")
+              f"in brackets the detector minus the classifier, 95% interval, resampling "
+              f"{ex.get('resampling', 'images')})\n")
+        print("| Finding | Test images with it | Detector | " + " | ".join(shown.get(n, n) for n in names) + " |")
         print("| --- | --- | --- | " + " | ".join("---" for _ in names) + " |")
         findings = []
         for n in names:

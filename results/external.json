@@ -1,0 +1,426 @@
+{
+ "n_images": 553,
+ "resampling": "patients",
+ "models": {
+  "padchest": {
+   "weights": "densenet121-res224-pc",
+   "classes": {
+    "Atelectasis": {
+     "pathology": "Atelectasis",
+     "test_images": 48,
+     "image_auc": 0.7231848184818482,
+     "image_auc_ci": [
+      0.6550662087748798,
+      0.7891498927442421
+     ],
+     "detector_auc": 0.827207095709571,
+     "difference": 0.10402227722772273,
+     "difference_ci": [
+      0.04053249396314972,
+      0.17884170946119324
+     ]
+    },
+    "Cardiomegaly": {
+     "pathology": "Cardiomegaly",
+     "test_images": 70,
+     "image_auc": 0.8769299023957409,
+     "image_auc_ci": [
+      0.8314808870099089,
+      0.9166720942501323
+     ],
+     "detector_auc": 0.9552055604850636,
+     "difference": 0.07827565808932269,
+     "difference_ci": [
+      0.03836096969696963,
+      0.12182131738579564
+     ]
+    },
+    "Consolidation": {
+     "pathology": "Consolidation",
+     "test_images": 293,
+     "image_auc": 0.7733525859805723,
+     "image_auc_ci": [
+      0.7298838500010388,
+      0.8129763148427672
+     ],
+     "detector_auc": 0.887621422945655,
+     "difference": 0.11426883696508272,
+     "difference_ci": [
+      0.07615411183153961,
+      0.15569525082973265
+     ]
+    },
+    "Effusion": {
+     "pathology": "Effusion",
+     "test_images": 256,
+     "image_auc": 0.8350299873737373,
+     "image_auc_ci": [
+      0.796413383813231,
+      0.8672038246333016
+     ],
+     "detector_auc": 0.9151607218013468,
+     "difference": 0.08013073442760943,
+     "difference_ci": [
+      0.048787979818530273,
+      0.11228864286519397
+     ]
+    },
+    "Emphysema": {
+     "pathology": "Emphysema",
+     "test_images": 39,
+     "image_auc": 0.7772124114536566,
+     "image_auc_ci": [
+      0.6803159405090626,
+      0.8586386853347241
+     ],
+     "detector_auc": 0.9210066846253616,
+     "difference": 0.143794273171705,
+     "difference_ci": [
+      0.06154230724460233,
+      0.2374012196490763
+     ]
+    },
+    "Fibrosis": {
+     "pathology": "Fibrosis",
+     "test_images": 82,
+     "image_auc": 0.5330381647765522,
+     "image_auc_ci": [
+      0.4624098196392786,
+      0.6087247185885488
+     ],
+     "detector_auc": 0.7935632541038786,
+     "difference": 0.26052508932732643,
+     "difference_ci": [
+      0.18640446730597096,
+      0.32837577255761424
+     ]
+    },
+    "Fracture": {
+     "pathology": "Fracture",
+     "test_images": 76,
+     "image_auc": 0.5977877082643717,
+     "image_auc_ci": [
+      0.5154530764183574,
+      0.6823392905107917
+     ],
+     "detector_auc": 0.770040273640075,
+     "difference": 0.17225256537570333,
+     "difference_ci": [
+      0.0878257124376244,
+      0.25686304865923304
+     ]
+    },
+    "Mass": {
+     "pathology": "Mass",
+     "test_images": 33,
+     "image_auc": 0.6842074592074592,
+     "image_auc_ci": [
+      0.5716346508437252,
+      0.7886890711231788
+     ],
+     "detector_auc": 0.7333624708624709,
+     "difference": 0.04915501165501168,
+     "difference_ci": [
+      -0.0719323354057661,
+      0.17349264294836195
+     ]
+    },
+    "Nodule": {
+     "pathology": "Nodule",
+     "test_images": 79,
+     "image_auc": 0.5973401698445762,
+     "image_auc_ci": [
+      0.5336698920151077,
+      0.6644686675318684
+     ],
+     "detector_auc": 0.7284089088287133,
+     "difference": 0.13106873898413718,
+     "difference_ci": [
+      0.052375278247064505,
+      0.2164698971964635
+     ]
+    },
+    "Pleural Thickening": {
+     "pathology": "Pleural_Thickening",
+     "test_images": 87,
+     "image_auc": 0.533520793251443,
+     "image_auc_ci": [
+      0.4609915995145504,
+      0.6027716381889718
+     ],
+     "detector_auc": 0.847417492970253,
+     "difference": 0.31389669971881007,
+     "difference_ci": [
+      0.235644995590493,
+      0.3909513185757352
+     ]
+    },
+    "Pneumothorax": {
+     "pathology": "Pneumothorax",
+     "test_images": 35,
+     "image_auc": 0.6625482625482626,
+     "image_auc_ci": [
+      0.5597965764717292,
+      0.7603896478026384
+     ],
+     "detector_auc": 0.774103695532267,
+     "difference": 0.11155543298400439,
+     "difference_ci": [
+      0.027569204798147895,
+      0.19856007071944087
+     ]
+    }
+   }
+  },
+  "mimic": {
+   "weights": "densenet121-res224-mimic_ch",
+   "classes": {
+    "Atelectasis": {
+     "pathology": "Atelectasis",
+     "test_images": 48,
+     "image_auc": 0.5646039603960396,
+     "image_auc_ci": [
+      0.4682156712034525,
+      0.6671103636908553
+     ],
+     "detector_auc": 0.827207095709571,
+     "difference": 0.2626031353135314,
+     "difference_ci": [
+      0.15745032553867733,
+      0.36518287910724695
+     ]
+    },
+    "Cardiomegaly": {
+     "pathology": "Cardiomegaly",
+     "test_images": 70,
+     "image_auc": 0.7082224194025436,
+     "image_auc_ci": [
+      0.6478669950738916,
+      0.7647044358334972
+     ],
+     "detector_auc": 0.9552055604850636,
+     "difference": 0.24698314108251995,
+     "difference_ci": [
+      0.18502466658708763,
+      0.31379497412263513
+     ]
+    },
+    "Consolidation": {
+     "pathology": "Consolidation",
+     "test_images": 293,
+     "image_auc": 0.699711210291415,
+     "image_auc_ci": [
+      0.6540803486804644,
+      0.7447182794841182
+     ],
+     "detector_auc": 0.887621422945655,
+     "difference": 0.18791021265424002,
+     "difference_ci": [
+      0.1392983893470379,
+      0.23456618884404198
+     ]
+    },
+    "Effusion": {
+     "pathology": "Effusion",
+     "test_images": 256,
+     "image_auc": 0.7923111321548821,
+     "image_auc_ci": [
+      0.7542284104497038,
+      0.829421604646633
+     ],
+     "detector_auc": 0.9151607218013468,
+     "difference": 0.12284958964646464,
+     "difference_ci": [
+      0.08732697806365229,
+      0.15903013100640118
+     ]
+    },
+    "Fracture": {
+     "pathology": "Fracture",
+     "test_images": 76,
+     "image_auc": 0.586643495531281,
+     "image_auc_ci": [
+      0.4961366431963638,
+      0.6614335663990168
+     ],
+     "detector_auc": 0.770040273640075,
+     "difference": 0.18339677810879396,
+     "difference_ci": [
+      0.06913208833916891,
+      0.30856928945707207
+     ]
+    },
+    "Mass": {
+     "pathology": "Lung Lesion",
+     "test_images": 33,
+     "image_auc": 0.6076340326340326,
+     "image_auc_ci": [
+      0.5087677963547337,
+      0.7027516291929033
+     ],
+     "detector_auc": 0.7333624708624709,
+     "difference": 0.12572843822843827,
+     "difference_ci": [
+      0.004565964855013402,
+      0.2608472801077167
+     ]
+    },
+    "Nodule": {
+     "pathology": "Lung Lesion",
+     "test_images": 79,
+     "image_auc": 0.5195748544570848,
+     "image_auc_ci": [
+      0.44822339186905125,
+      0.587018260953851
+     ],
+     "detector_auc": 0.7284089088287133,
+     "difference": 0.2088340543716285,
+     "difference_ci": [
+      0.11976576489471759,
+      0.29132414008315427
+     ]
+    },
+    "Pneumothorax": {
+     "pathology": "Pneumothorax",
+     "test_images": 35,
+     "image_auc": 0.5714837286265858,
+     "image_auc_ci": [
+      0.48100840494713537,
+      0.654917457839694
+     ],
+     "detector_auc": 0.774103695532267,
+     "difference": 0.20261996690568118,
+     "difference_ci": [
+      0.12013909395758689,
+      0.2953668164220501
+     ]
+    }
+   }
+  },
+  "chexpert": {
+   "weights": "densenet121-res224-chex",
+   "classes": {
+    "Atelectasis": {
+     "pathology": "Atelectasis",
+     "test_images": 48,
+     "image_auc": 0.5936881188118812,
+     "image_auc_ci": [
+      0.49793808070411644,
+      0.6738258231965436
+     ],
+     "detector_auc": 0.827207095709571,
+     "difference": 0.23351897689768975,
+     "difference_ci": [
+      0.13081667360603233,
+      0.35220629445758705
+     ]
+    },
+    "Cardiomegaly": {
+     "pathology": "Cardiomegaly",
+     "test_images": 70,
+     "image_auc": 0.7969535640343094,
+     "image_auc_ci": [
+      0.7425109013905429,
+      0.8503486125569216
+     ],
+     "detector_auc": 0.9552055604850636,
+     "difference": 0.15825199645075416,
+     "difference_ci": [
+      0.10282999433237067,
+      0.21453701645822507
+     ]
+    },
+    "Consolidation": {
+     "pathology": "Consolidation",
+     "test_images": 293,
+     "image_auc": 0.7577841953268575,
+     "image_auc_ci": [
+      0.7171122530359889,
+      0.8014744664978493
+     ],
+     "detector_auc": 0.887621422945655,
+     "difference": 0.12983722761879757,
+     "difference_ci": [
+      0.08661541723371889,
+      0.17271657000099894
+     ]
+    },
+    "Effusion": {
+     "pathology": "Effusion",
+     "test_images": 256,
+     "image_auc": 0.7900752314814815,
+     "image_auc_ci": [
+      0.746201709300578,
+      0.8265059467692685
+     ],
+     "detector_auc": 0.9151607218013468,
+     "difference": 0.12508549031986527,
+     "difference_ci": [
+      0.0843486618498158,
+      0.16870511438422642
+     ]
+    },
+    "Fracture": {
+     "pathology": "Fracture",
+     "test_images": 76,
+     "image_auc": 0.6397715988083416,
+     "image_auc_ci": [
+      0.567365013993807,
+      0.7186731956391301
+     ],
+     "detector_auc": 0.770040273640075,
+     "difference": 0.13026867483173343,
+     "difference_ci": [
+      0.02843545709993814,
+      0.21963883384342048
+     ]
+    },
+    "Mass": {
+     "pathology": "Lung Lesion",
+     "test_images": 33,
+     "image_auc": 0.5525058275058276,
+     "image_auc_ci": [
+      0.4441459226808,
+      0.6608423886670237
+     ],
+     "detector_auc": 0.7333624708624709,
+     "difference": 0.1808566433566433,
+     "difference_ci": [
+      0.05417316897827496,
+      0.3115293184475048
+     ]
+    },
+    "Nodule": {
+     "pathology": "Lung Lesion",
+     "test_images": 79,
+     "image_auc": 0.3977193825775784,
+     "image_auc_ci": [
+      0.3251403590440958,
+      0.46358077347496673
+     ],
+     "detector_auc": 0.7284089088287133,
+     "difference": 0.33068952625113496,
+     "difference_ci": [
+      0.22846352575955875,
+      0.42547728597097656
+     ]
+    },
+    "Pneumothorax": {
+     "pathology": "Pneumothorax",
+     "test_images": 35,
+     "image_auc": 0.6307225592939879,
+     "image_auc_ci": [
+      0.5197139495003767,
+      0.740388335440869
+     ],
+     "detector_auc": 0.774103695532267,
+     "difference": 0.14338113623827908,
+     "difference_ci": [
+      0.03946123574342456,
+      0.24205866447112312
+     ]
+    }
+   }
+  }
+ }
+}

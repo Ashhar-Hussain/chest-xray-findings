@@ -9,7 +9,6 @@ NIHMETA=${NIHMETA:-nih}            # BBox_List_2017.csv, Data_Entry_2017_v2020.c
 export ONEDNN_PRIMITIVE_CACHE_CAPACITY=8
 mkdir -p results/subsets
 
-[ -f results/external.json ] || $PY -u scripts/external_baseline.py --cache $CACHE --detections results/test_detections.jsonl --out results/external.json
 [ -f $CACHE/nih_bbox_512.npy ] || $PY -u scripts/fetch_nih_bbox.py --meta $NIHMETA --out $CACHE
 if [ ! -f results/chestxdet_to_nih.csv ]; then
   $PY -u scripts/nih_thumbs.py --meta $NIHMETA --list test_list.txt --skip-no-finding --out $CACHE/nih_test_thumbs.npz
@@ -17,6 +16,9 @@ if [ ! -f results/chestxdet_to_nih.csv ]; then
   $PY -u scripts/map_to_nih.py --cache $CACHE --thumbs $CACHE/nih_test_thumbs.npz $CACHE/nih_trainval_thumbs.npz --meta $NIHMETA --out results/chestxdet_to_nih.csv
 fi
 [ -f results/patients_labels.json ] || $PY -u scripts/patients_and_labels.py --cache $CACHE --map results/chestxdet_to_nih.csv --out results/patients_labels.json --subsets results/subsets
+XB="$PY -u scripts/external_baseline.py --cache $CACHE --detections results/test_detections.jsonl --patients results/chestxdet_to_nih.csv"
+[ -f results/external.json ] || $XB --out results/external.json
+[ -f results/external_new_patients.json ] || $XB --subset results/subsets/test_new_patients.txt --out results/external_new_patients.json
 [ -f results/patient_memory.json ] || $PY -u scripts/patient_memory.py --cache $CACHE --map results/chestxdet_to_nih.csv --out results/patient_memory.json
 
 EV="$PY -u scripts/evaluate.py --cache $CACHE --detections results/test_detections.jsonl --patients results/chestxdet_to_nih.csv"

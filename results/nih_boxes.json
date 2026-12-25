@@ -1,0 +1,110 @@
+{
+ "nih_images": 880,
+ "detector": {
+  "images": 602,
+  "excluded_images_of_training_patients": 136,
+  "findings": {
+   "Atelectasis": {
+    "nih_boxes": 153,
+    "threshold": 0.0121,
+    "sensitivity_nih": 0.38562091503267976,
+    "sensitivity_nih_ci": [
+     0.3062468112244898,
+     0.46297829286239883
+    ],
+    "sensitivity_chestxdet_test": 0.8235294117647058
+   },
+   "Cardiomegaly": {
+    "nih_boxes": 124,
+    "threshold": 0.0011,
+    "sensitivity_nih": 0.967741935483871,
+    "sensitivity_nih_ci": [
+     0.9333193277310925,
+     0.992708386504007
+    ],
+    "sensitivity_chestxdet_test": 1.0
+   },
+   "Effusion": {
+    "nih_boxes": 134,
+    "threshold": 0.061,
+    "sensitivity_nih": 0.5597014925373134,
+    "sensitivity_nih_ci": [
+     0.4782540333606782,
+     0.643448769801146
+    ],
+    "sensitivity_chestxdet_test": 0.8201058201058201
+   },
+   "Mass": {
+    "nih_boxes": 73,
+    "threshold": 0.0029,
+    "sensitivity_nih": 0.6438356164383562,
+    "sensitivity_nih_ci": [
+     0.5217391304347826,
+     0.7534296208060354
+    ],
+    "sensitivity_chestxdet_test": 0.5882352941176471
+   },
+   "Nodule": {
+    "nih_boxes": 73,
+    "threshold": 0.0397,
+    "sensitivity_nih": 0.3287671232876712,
+    "sensitivity_nih_ci": [
+     0.2222222222222222,
+     0.4355122671512948
+    ],
+    "sensitivity_chestxdet_test": 0.21176470588235294
+   },
+   "Pneumothorax": {
+    "nih_boxes": 86,
+    "threshold": 0.0129,
+    "sensitivity_nih": 0.5116279069767442,
+    "sensitivity_nih_ci": [
+     0.4020103092783505,
+     0.6173280423280423
+    ],
+    "sensitivity_chestxdet_test": 0.4523809523809524
+   }
+  }
+ },
+ "readers": {
+  "images_with_both": 77,
+  "findings": {
+   "Atelectasis": {
+    "nih_boxes": 13,
+    "chestxdet_marks_same_finding": 3,
+    "median_iou_when_marked": 0.5180303902537401,
+    "iou_at_least_0.3": 3
+   },
+   "Cardiomegaly": {
+    "nih_boxes": 6,
+    "chestxdet_marks_same_finding": 4,
+    "median_iou_when_marked": 0.5337578512905657,
+    "iou_at_least_0.3": 4
+   },
+   "Effusion": {
+    "nih_boxes": 4,
+    "chestxdet_marks_same_finding": 4,
+    "median_iou_when_marked": 0.15479557459837004,
+    "iou_at_least_0.3": 1
+   },
+   "Mass": {
+    "nih_boxes": 5,
+    "chestxdet_marks_same_finding": 1,
+    "median_iou_when_marked": 0.7019003714198058,
+    "iou_at_least_0.3": 1
+   },
+   "Nodule": {
+    "nih_boxes": 3,
+    "chestxdet_marks_same_finding": 3,
+    "median_iou_when_marked": 0.37937359376354557,
+    "iou_at_least_0.3": 2
+   },
+   "Pneumothorax": {
+    "nih_boxes": 6,
+    "chestxdet_marks_same_finding": 5,
+    "median_iou_when_marked": 0.374552229760323,
+    "iou_at_least_0.3": 3
+   }
+  }
+ }
+}

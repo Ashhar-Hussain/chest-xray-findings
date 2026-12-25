@@ -142,9 +142,14 @@ def example_figure(cache, size=512):
     for ax, title, boxes in ((axes[0], "Radiologists' boxes", list(zip(a["boxes"], a["labels"]))),
                              (axes[1], "Detector, at each finding's 1 FP/image threshold", keep)):
         ax.imshow(imgs[a["index"]], cmap="gray")
+        placed = []  # label positions already used, so labels of boxes that share a corner do not overprint
         for b, l in boxes:
             ax.add_patch(plt.Rectangle((b[0], b[1]), b[2] - b[0], b[3] - b[1], fill=False, lw=1.6, color=cols[l]))
-            ax.text(b[0], b[1] - 3, CLASSES[l], color=cols[l], fontsize=7, va="bottom",
+            ty = b[1] - 3
+            while any(abs(ty - py) < 12 and abs(b[0] - px) < 80 for px, py in placed):
+                ty += 13
+            placed.append((b[0], ty))
+            ax.text(b[0], ty, CLASSES[l], color=cols[l], fontsize=7, va="bottom",
                     bbox=dict(facecolor="black", alpha=0.5, pad=0.5, lw=0))
         ax.set_title(title, fontsize=9.5, loc="left")
         ax.axis("off")

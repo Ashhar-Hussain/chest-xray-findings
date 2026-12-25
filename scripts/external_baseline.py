@@ -9,7 +9,8 @@ detections are given, the paired difference detector minus classifier with its 9
 Their labels come from report text, ChestX-Det's from boxes drawn by radiologists, so this is a reference point and
 not a contest between equals: the classifiers learned from 100,000+ images elsewhere, the detector from 3,025 here.
 
-python scripts/external_baseline.py --cache CACHE --detections results/test_detections.jsonl --out results/external.json
+python scripts/external_baseline.py --cache CACHE --detections results/test_detections.jsonl --out results/external.json \
+    [--patients results/chestxdet_to_nih.csv] [--subset results/subsets/test_new_patients.txt]
 """
 import argparse
 import json
@@ -66,13 +67,27 @@ def main():
     ap.add_argument("--boot", type=int, default=1000)
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--limit", type=int, default=None, help="first N images only (a quick check)")
+    ap.add_argument("--patients", default=None, help="CSV with image_id and patient_id: resample patients, not images")
+    ap.add_argument("--subset", default=None, help="file with the image_ids to score, one per line")
     a = ap.parse_args()
     torch.set_num_threads(a.threads)
     imgs = np.load(os.path.join(a.cache, f"{a.split}_{a.size}.npy"), mmap_mode="r")
-    ann = json.load(open(os.path.join(a.cache, f"{a.split}_{a.size}.json")))["images"][:a.limit]
+    ann = json.load(open(os.path.join(a.cache, f"{a.split}_{a.size}.json")))["images"]
+    if a.subset:
+        keep = {l.strip() for l in open(a.subset) if l.strip()}
+        ann = [x for x in ann if x["image_id"] in keep]
+    ann = ann[:a.limit]
     n = len(ann)
     rng = np.random.default_rng(0)   # the same resamples as scripts/evaluate.py
-    weights = [np.ones(n)] + [np.bincount(rng.integers(0, n, n), minlength=n).astype(float) for _ in range(a.boot)]
+    if a.patients:
+        import csv
+        pid = {r["image_id"]: r["patient_id"] for r in csv.DictReader(open(a.patients))}
+        _, inv = np.unique([pid[x["image_id"]] for x in ann], return_inverse=True)
+        k = inv.max() + 1
+        weights = [np.ones(n)] + [np.bincount(rng.integers(0, k, k), minlength=k)[inv].astype(float)
+                                  for _ in range(a.boot)]
+    else:
+        weights = [np.ones(n)] + [np.bincount(rng.integers(0, n, n), minlength=n).astype(float) for _ in range(a.boot)]
     y = {c: np.array([int(c in [CLASSES[l] for l in x["labels"]]) for x in ann]) for c in CLASSES}
 
     det = None
@@ -83,7 +98,7 @@ def main():
             det[c] = np.array([max([s for s, l in zip(rows[x["image_id"]]["scores"], rows[x["image_id"]]["labels"])
                                     if l == ci], default=0.0) for x in ann])
 
-    res = {"n_images": n, "models": {}}
+    res = {"n_images": n, "resampling": "patients" if a.patients else "images", "models": {}}
     for name in a.models.split(","):
         wname, mapping = MODELS[name]
         t0 = time.time()

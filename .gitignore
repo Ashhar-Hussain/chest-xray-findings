@@ -8,3 +8,5 @@ results/*.done
 results/*.log
 results/**/*.done
 results/*.tries
+results/*.jsonl
+results/patient_split/*.jsonl
