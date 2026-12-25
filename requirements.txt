@@ -5,3 +5,4 @@ pillow
 pyarrow
 pydicom>=3.0
 mlflow-skinny
+torchxrayvision>=1.3   # only for scripts/external_baseline.py
