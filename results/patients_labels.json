@@ -1,0 +1,242 @@
+{
+ "patients": {
+  "train_images": 3025,
+  "train_patients": 1530,
+  "test_images": 553,
+  "test_patients": 438,
+  "test_patients_also_in_train": 275,
+  "test_images_of_patients_also_in_train": 379,
+  "test_images_of_new_patients": 174
+ },
+ "views": {
+  "train": {
+   "AP": 934,
+   "PA": 2091
+  },
+  "test": {
+   "AP": 178,
+   "PA": 375
+  }
+ },
+ "labels": {
+  "images": 3578,
+  "patients": 1693,
+  "findings": {
+   "Atelectasis": {
+    "radiologist_only": 127,
+    "report_only": 598,
+    "both": 170,
+    "neither": 2683,
+    "kappa": 0.22666735830010823,
+    "kappa_ci": [
+     0.1802041437563528,
+     0.2691167131844939
+    ],
+    "report_sensitivity": 0.5723905723905723,
+    "report_sensitivity_ci": [
+     0.5015370919881306,
+     0.6395454545454545
+    ],
+    "report_precision": 0.22135416666666666,
+    "report_precision_ci": [
+     0.18124052099799207,
+     0.2597500212206094
+    ]
+   },
+   "Cardiomegaly": {
+    "radiologist_only": 223,
+    "report_only": 40,
+    "both": 70,
+    "neither": 3245,
+    "kappa": 0.31685534536405047,
+    "kappa_ci": [
+     0.2483529199212848,
+     0.38775487351614224
+    ],
+    "report_sensitivity": 0.23890784982935154,
+    "report_sensitivity_ci": [
+     0.18428842099979922,
+     0.2981180044771346
+    ],
+    "report_precision": 0.6363636363636364,
+    "report_precision_ci": [
+     0.5340039424860853,
+     0.7444736842105263
+    ]
+   },
+   "Consolidation": {
+    "radiologist_only": 1385,
+    "report_only": 142,
+    "both": 257,
+    "neither": 1794,
+    "kappa": 0.08824137046002749,
+    "kappa_ci": [
+     0.06252005770670215,
+     0.11590620163509614
+    ],
+    "report_sensitivity": 0.15651644336175397,
+    "report_sensitivity_ci": [
+     0.13511715474153835,
+     0.1784626312538604
+    ],
+    "report_precision": 0.6441102756892231,
+    "report_precision_ci": [
+     0.5843722972418451,
+     0.7002199792209601
+    ]
+   },
+   "Effusion": {
+    "radiologist_only": 846,
+    "report_only": 183,
+    "both": 595,
+    "neither": 1954,
+    "kappa": 0.35378048810454477,
+    "kappa_ci": [
+     0.3158234609262826,
+     0.39246361696604937
+    ],
+    "report_sensitivity": 0.41290770298403884,
+    "report_sensitivity_ci": [
+     0.3783778876916132,
+     0.45259770672797717
+    ],
+    "report_precision": 0.7647814910025706,
+    "report_precision_ci": [
+     0.7248517744740447,
+     0.802313781417139
+    ]
+   },
+   "Emphysema": {
+    "radiologist_only": 164,
+    "report_only": 102,
+    "both": 12,
+    "neither": 3300,
+    "kappa": 0.04585901440813584,
+    "kappa_ci": [
+     -0.008926857103938517,
+     0.09771271168980093
+    ],
+    "report_sensitivity": 0.06818181818181818,
+    "report_sensitivity_ci": [
+     0.02472890146157473,
+     0.11539256198347107
+    ],
+    "report_precision": 0.10526315789473684,
+    "report_precision_ci": [
+     0.03697318007662835,
+     0.18272270114942524
+    ]
+   },
+   "Fibrosis": {
+    "radiologist_only": 393,
+    "report_only": 217,
+    "both": 107,
+    "neither": 2861,
+    "kappa": 0.16831029710334883,
+    "kappa_ci": [
+     0.11997968148986259,
+     0.21701166928675966
+    ],
+    "report_sensitivity": 0.214,
+    "report_sensitivity_ci": [
+     0.17452656893545532,
+     0.25934917548081404
+    ],
+    "report_precision": 0.33024691358024694,
+    "report_precision_ci": [
+     0.267795243302351,
+     0.39433189793174106
+    ]
+   },
+   "Mass": {
+    "radiologist_only": 65,
+    "report_only": 307,
+    "both": 83,
+    "neither": 3123,
+    "kappa": 0.26443860374330513,
+    "kappa_ci": [
+     0.1917620817979329,
+     0.33583655174805566
+    ],
+    "report_sensitivity": 0.5608108108108109,
+    "report_sensitivity_ci": [
+     0.44082730011097604,
+     0.6716717339229777
+    ],
+    "report_precision": 0.2128205128205128,
+    "report_precision_ci": [
+     0.15668590692649353,
+     0.2713575250885697
+    ]
+   },
+   "Nodule": {
+    "radiologist_only": 217,
+    "report_only": 413,
+    "both": 175,
+    "neither": 2773,
+    "kappa": 0.2598330360590626,
+    "kappa_ci": [
+     0.20734858832928074,
+     0.31093508785225044
+    ],
+    "report_sensitivity": 0.44642857142857145,
+    "report_sensitivity_ci": [
+     0.38716216216216215,
+     0.5027521697203471
+    ],
+    "report_precision": 0.2976190476190476,
+    "report_precision_ci": [
+     0.24665577889447238,
+     0.3453355155482815
+    ]
+   },
+   "Pleural Thickening": {
+    "radiologist_only": 357,
+    "report_only": 269,
+    "both": 142,
+    "neither": 2810,
+    "kappa": 0.21293610729066878,
+    "kappa_ci": [
+     0.15660384084096668,
+     0.26604316514670606
+    ],
+    "report_sensitivity": 0.2845691382765531,
+    "report_sensitivity_ci": [
+     0.2310448262907085,
+     0.338443971815685
+    ],
+    "report_precision": 0.34549878345498786,
+    "report_precision_ci": [
+     0.2798552808190336,
+     0.40932478479196555
+    ]
+   },
+   "Pneumothorax": {
+    "radiologist_only": 38,
+    "report_only": 269,
+    "both": 151,
+    "neither": 3120,
+    "kappa": 0.4562799902189935,
+    "kappa_ci": [
+     0.3757075741800615,
+     0.5310057968202012
+    ],
+    "report_sensitivity": 0.798941798941799,
+    "report_sensitivity_ci": [
+     0.7159852267998335,
+     0.8733571428571428
+    ],
+    "report_precision": 0.3595238095238095,
+    "report_precision_ci": [
+     0.2880846379647749,
+     0.430656862745098
+    ]
+   }
+  },
+  "no_finding": {
+   "report_says_no_finding": 0,
+   "no_radiologist_box": 611,
+   "both": 0
+  }
+ }
+}
