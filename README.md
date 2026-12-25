@@ -29,6 +29,8 @@ So results on the official split are reported twice below: for all test images, 
 
 NIH's labels were mined from the radiology reports by a text program; ChestX-Det's are boxes that radiologists drew on the image. For the 10 findings both use, on all 3,578 images ([`scripts/patients_and_labels.py`](scripts/patients_and_labels.py); intervals from a bootstrap over the 1,693 patients):
 
+![Agreement between report-mined labels and radiologists' boxes, per finding](assets/labels.png)
+
 | Finding | Box and report | Box only | Report only | Cohen's kappa | Report label finds a boxed finding | Report label confirmed by a box |
 | --- | --- | --- | --- | --- | --- | --- |
 | Atelectasis | 170 | 127 | 598 | 0.23 (0.18 to 0.27) | 57% (50-64) | 22% (18-26) |
