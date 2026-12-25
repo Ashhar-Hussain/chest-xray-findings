@@ -23,6 +23,8 @@ ChestX-Det renamed its images (36199.png, 36200.png and so on) and ships no pati
 - **One radiograph is in both splits.** ChestX-Det 41520 (training) and 41518 (test) are pixel-identical: NIH stores the image twice, as follow-ups 15 and 16 of patient 820. The radiologists annotated the two copies differently: 5 boxes on the training copy, 8 on the test copy, with two nodules and a second fracture that only the test copy has.
 - **The images mix NIH's own splits:** 685 come from NIH's official test list and 2,893 from its train/val list. Any model pretrained on NIH ChestX-ray14 has probably seen ChestX-Det test images, which is why the outside reference below uses only models trained at other hospitals.
 
+**How much the overlap gives away, with no model at all** ([`scripts/patient_memory.py`](scripts/patient_memory.py)): for each of the 379 test images of shared patients, copy the answer from the same patient's training images. 85% of their (image, finding) pairs are already on those training images, and the copied boxes overlap 57% of the test boxes at IoU 0.3 or more (95% for emphysema, 76% for cardiomegaly, 73% for consolidation), at the price of 15.6 copied boxes per image. A detector does not need to copy to benefit: it has seen these patients' anatomy and their chronic findings in the same places.
+
 So results on the official split are reported twice below: for all test images, and for the 174 test images of patients the model never saw; and the same detector is trained again on a split that keeps every patient on one side ([`scripts/patient_split.py`](scripts/patient_split.py)).
 
 ## Two sources of labels for the same images

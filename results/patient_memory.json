@@ -1,0 +1,153 @@
+{
+ "test_images_of_shared_patients": 379,
+ "findings": {
+  "Atelectasis": {
+   "test_images_with_it": 34,
+   "also_on_same_patients_training_images": 28,
+   "carried_over": 0.8235294117647058,
+   "training_images_have_it": 73,
+   "confirmed_in_test_image": 0.3835616438356164,
+   "test_boxes": 36,
+   "test_boxes_found_by_copying": 22,
+   "box_sensitivity": 0.6111111111111112,
+   "copied_boxes_per_image": 0.575197889182058
+  },
+  "Calcification": {
+   "test_images_with_it": 31,
+   "also_on_same_patients_training_images": 20,
+   "carried_over": 0.6451612903225806,
+   "training_images_have_it": 32,
+   "confirmed_in_test_image": 0.625,
+   "test_boxes": 59,
+   "test_boxes_found_by_copying": 11,
+   "box_sensitivity": 0.1864406779661017,
+   "copied_boxes_per_image": 0.5171503957783641
+  },
+  "Cardiomegaly": {
+   "test_images_with_it": 41,
+   "also_on_same_patients_training_images": 32,
+   "carried_over": 0.7804878048780488,
+   "training_images_have_it": 48,
+   "confirmed_in_test_image": 0.6666666666666666,
+   "test_boxes": 41,
+   "test_boxes_found_by_copying": 31,
+   "box_sensitivity": 0.7560975609756098,
+   "copied_boxes_per_image": 0.31398416886543534
+  },
+  "Consolidation": {
+   "test_images_with_it": 215,
+   "also_on_same_patients_training_images": 199,
+   "carried_over": 0.9255813953488372,
+   "training_images_have_it": 270,
+   "confirmed_in_test_image": 0.737037037037037,
+   "test_boxes": 332,
+   "test_boxes_found_by_copying": 244,
+   "box_sensitivity": 0.7349397590361446,
+   "copied_boxes_per_image": 4.25065963060686
+  },
+  "Diffuse Nodule": {
+   "test_images_with_it": 20,
+   "also_on_same_patients_training_images": 16,
+   "carried_over": 0.8,
+   "training_images_have_it": 29,
+   "confirmed_in_test_image": 0.5517241379310345,
+   "test_boxes": 35,
+   "test_boxes_found_by_copying": 27,
+   "box_sensitivity": 0.7714285714285715,
+   "copied_boxes_per_image": 0.3007915567282322
+  },
+  "Effusion": {
+   "test_images_with_it": 194,
+   "also_on_same_patients_training_images": 177,
+   "carried_over": 0.9123711340206185,
+   "training_images_have_it": 259,
+   "confirmed_in_test_image": 0.6833976833976834,
+   "test_boxes": 289,
+   "test_boxes_found_by_copying": 167,
+   "box_sensitivity": 0.5778546712802768,
+   "copied_boxes_per_image": 3.4485488126649075
+  },
+  "Emphysema": {
+   "test_images_with_it": 32,
+   "also_on_same_patients_training_images": 31,
+   "carried_over": 0.96875,
+   "training_images_have_it": 41,
+   "confirmed_in_test_image": 0.7560975609756098,
+   "test_boxes": 56,
+   "test_boxes_found_by_copying": 53,
+   "box_sensitivity": 0.9464285714285714,
+   "copied_boxes_per_image": 0.6121372031662269
+  },
+  "Fibrosis": {
+   "test_images_with_it": 65,
+   "also_on_same_patients_training_images": 54,
+   "carried_over": 0.8307692307692308,
+   "training_images_have_it": 102,
+   "confirmed_in_test_image": 0.5294117647058824,
+   "test_boxes": 95,
+   "test_boxes_found_by_copying": 61,
+   "box_sensitivity": 0.6421052631578947,
+   "copied_boxes_per_image": 1.424802110817942
+  },
+  "Fracture": {
+   "test_images_with_it": 60,
+   "also_on_same_patients_training_images": 48,
+   "carried_over": 0.8,
+   "training_images_have_it": 66,
+   "confirmed_in_test_image": 0.7272727272727273,
+   "test_boxes": 85,
+   "test_boxes_found_by_copying": 28,
+   "box_sensitivity": 0.32941176470588235,
+   "copied_boxes_per_image": 0.9577836411609498
+  },
+  "Mass": {
+   "test_images_with_it": 26,
+   "also_on_same_patients_training_images": 19,
+   "carried_over": 0.7307692307692307,
+   "training_images_have_it": 38,
+   "confirmed_in_test_image": 0.5,
+   "test_boxes": 26,
+   "test_boxes_found_by_copying": 13,
+   "box_sensitivity": 0.5,
+   "copied_boxes_per_image": 0.2638522427440633
+  },
+  "Nodule": {
+   "test_images_with_it": 49,
+   "also_on_same_patients_training_images": 31,
+   "carried_over": 0.6326530612244898,
+   "training_images_have_it": 91,
+   "confirmed_in_test_image": 0.34065934065934067,
+   "test_boxes": 96,
+   "test_boxes_found_by_copying": 6,
+   "box_sensitivity": 0.0625,
+   "copied_boxes_per_image": 1.3192612137203166
+  },
+  "Pleural Thickening": {
+   "test_images_with_it": 67,
+   "also_on_same_patients_training_images": 56,
+   "carried_over": 0.835820895522388,
+   "training_images_have_it": 104,
+   "confirmed_in_test_image": 0.5384615384615384,
+   "test_boxes": 85,
+   "test_boxes_found_by_copying": 44,
+   "box_sensitivity": 0.5176470588235295,
+   "copied_boxes_per_image": 1.1240105540897098
+  },
+  "Pneumothorax": {
+   "test_images_with_it": 32,
+   "also_on_same_patients_training_images": 27,
+   "carried_over": 0.84375,
+   "training_images_have_it": 65,
+   "confirmed_in_test_image": 0.4153846153846154,
+   "test_boxes": 39,
+   "test_boxes_found_by_copying": 14,
+   "box_sensitivity": 0.358974358974359,
+   "copied_boxes_per_image": 0.5197889182058048
+  }
+ },
+ "overall": {
+  "findings_carried_over": 0.8521939953810623,
+  "boxes_found_by_copying": 0.5659340659340659,
+  "copied_boxes_per_image": 15.62796833773087
+ }
+}
