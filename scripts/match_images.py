@@ -1,9 +1,9 @@
 """Which images of one set also appear in another? (Leakage check before an external test.)
 
 Each image is reduced to a 32 x 32 thumbnail, standardised, and compared with every image of the other set by
-correlation. The same radiograph, even resized or re-encoded, correlates above 0.99; different radiographs of the
-same kind rarely pass 0.9. Prints the distribution, so the gap between the two groups can be checked, and writes the
-matched pairs.
+correlation. The same radiograph, even resized or re-encoded, correlates at 0.9998 or more; on ChestX-Det against
+NIH ChestX-ray14 every other image stayed at or below 0.987, even other images of the same patient. Prints the
+distribution, so the gap between the two groups can be checked, and writes the matched pairs.
 
 python scripts/match_images.py --cache CACHE --a nih_bbox_512 --b train_512 test_512 --out results/nih_overlap.json
 """

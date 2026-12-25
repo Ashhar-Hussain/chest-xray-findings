@@ -1,11 +1,13 @@
 """Find the NIH ChestX-ray14 file behind every ChestX-Det image, and with it the patient, view and report labels.
 
 Each ChestX-Det image (train and test caches) is compared by thumbnail correlation with the NIH images
-(scripts/nih_thumbs.py for the official test list, scripts/nih_thumbs_parquet.py for the train/val list). The same radiograph correlates above 0.995 and different ones below
-0.98, so a match is unambiguous; as a check, ChestX-Det's own numbers must then rise in the order of NIH's file names. Writes one row per ChestX-Det image with the NIH metadata.
+(scripts/nih_thumbs.py for the official test list, scripts/nih_thumbs_parquet.py for the train/val list). The same
+radiograph correlates at 0.9998 or more and every other image at most 0.987, so a match is unambiguous. As a check,
+ChestX-Det's own numbers rise in the order of NIH's file names for all but a few pairs. Writes one row per
+ChestX-Det image with the NIH metadata.
 
-python scripts/map_to_nih.py --cache CACHE --thumbs CACHE/nih_test_thumbs.npz CACHE/nih_trainval_thumbs.npz --meta NIH_META_DIR \
-    --out results/chestxdet_to_nih.csv
+python scripts/map_to_nih.py --cache CACHE --thumbs CACHE/nih_test_thumbs.npz CACHE/nih_trainval_thumbs.npz \
+    --meta NIH_META_DIR --out results/chestxdet_to_nih.csv
 """
 import argparse
 import csv
