@@ -8,7 +8,7 @@ RESULTS_PLACEHOLDER
 
 ## The test set shares patients with the training set
 
-ChestX-Det renamed its images (36199.png, 36200.png and so on) and ships no patient IDs, so its split cannot be checked by patient from its own files. But every image is an NIH ChestX-ray14 image, and NIH's file names carry the patient and the visit (`00000820_015.png`: patient 820, follow-up 15). [`scripts/map_to_nih.py`](scripts/map_to_nih.py) compares a 32 x 32 thumbnail of each ChestX-Det image with thumbnails of all 112,120 NIH images: every one of the 3,578 images has an NIH match at a correlation of 0.9998 or more, while every other image stays at or below 0.987. As a check the matching did not use, ChestX-Det's numbers rise in the order of NIH's file names for 3,570 of the 3,577 consecutive pairs. The result, [`results/chestxdet_to_nih.csv`](results/chestxdet_to_nih.csv), gives each ChestX-Det image its NIH file, patient, follow-up number, view (PA or AP), age, sex and the labels NIH mined from its report.
+ChestX-Det renamed its images (36199.png, 36200.png and so on) and ships no patient IDs, so its split cannot be checked by patient from its own files. But every image is an NIH ChestX-ray14 image, and NIH's file names carry the patient and the visit (`00000820_015.png`: patient 820, follow-up 15). [`scripts/map_to_nih.py`](scripts/map_to_nih.py) compares a 32 x 32 thumbnail of each ChestX-Det image with thumbnails of 105,177 NIH images (NIH's whole train/val list, and its test list except the images NIH labels "No Finding"): every one of the 3,578 images has an NIH match at a correlation of 0.9998 or more, while every other image stays at or below 0.987. As a check the matching did not use, ChestX-Det's numbers rise in the order of NIH's file names for 3,570 of the 3,577 consecutive pairs. The result, [`results/chestxdet_to_nih.csv`](results/chestxdet_to_nih.csv), gives each ChestX-Det image its NIH file, patient, follow-up number, view (PA or AP), age, sex and the labels NIH mined from its report.
 
 | | Training split | Test split |
 | --- | --- | --- |
@@ -61,7 +61,7 @@ ChestX-Det: 3,578 frontal radiographs from NIH ChestX-ray14 (1024 x 1024, 8-bit)
 - **Class imbalance:** repeat-factor sampling (Gupta et al., LVIS, CVPR 2019): an image is repeated max(1, sqrt(0.3 / f)) times per epoch, where f is the share of training images with its rarest finding, so masses and pneumothoraces are seen two to three times as often as consolidations.
 - **Augmentation:** gamma, contrast and brightness only. No horizontal flips: left and right matter on a chest radiograph (the heart, the side of an effusion).
 - **Training:** 5 epochs of SGD (momentum 0.9, learning rate 0.01 with warm-up and cosine decay, batch 4); a checkpoint after every epoch and parameters and losses logged to MLflow.
-- **Evaluation** (`scripts/evaluate.py`): AP at IoU 0.5 and 0.3 per finding; FROC, the sensitivity per box at 1/8 to 8 false positives per image over all 553 test images (a hit at IoU 0.3), and its mean (CPM); image-level AUC from the highest score of each finding; the sensitivity at one false positive per image and the false positives needed for 80% sensitivity; 95% bootstrap intervals over images (1,000 resamples).
+- **Evaluation** (`scripts/evaluate.py`): AP at IoU 0.5 and 0.3 per finding; FROC, the sensitivity per box at 1/8 to 8 false positives per image over all 553 test images (a hit at IoU 0.3), and its mean (CPM); image-level AUC from the highest score of each finding; the sensitivity at one false positive per image and the false positives needed for 80% sensitivity; 95% bootstrap intervals (1,000 resamples) over patients, using the patient IDs recovered below, so that images of one patient are drawn together.
 
 ## DICOM
 
@@ -70,7 +70,7 @@ ChestX-Det: 3,578 frontal radiographs from NIH ChestX-ray14 (1024 x 1024, 8-bit)
 ## Limitations
 
 - Patient IDs come from matching images to NIH's files. The match is exact for all 3,578 images, but it relies on NIH's file names: two NIH files can hold the same radiograph (one such pair is in ChestX-Det), so a patient could in principle appear under two IDs. Intervals are by patient throughout.
-- The images are 8-bit PNGs already windowed by NIH, so the DICOM code is tested on files written for the tests, not on this dataset.
+- The images are 8-bit PNGs already windowed by NIH, so the DICOM code is tested on files written for the tests and on three real CR files, not on this dataset.
 - Labels are the radiologists' merged boxes; reader agreement cannot be measured from this release.
 - One small model trained for 5 epochs on a CPU at half resolution: a baseline, not a product model. Small findings (nodules, calcifications, fractures) suffer most at 512 x 512.
 
@@ -86,7 +86,7 @@ python scripts/report.py                      # the tables of this README, from 
 python tests/test_dicom.py                    # or: python -m pytest tests
 ```
 
-`NIH_METADATA_DIR` holds `Data_Entry_2017_v2020.csv`, `BBox_List_2017.csv`, `test_list.txt` and `train_val_list.txt` from NIH ChestX-ray14. The NIH images themselves are read straight from the archives (the official ones, or the copies on the Hugging Face Hub) and never stored, apart from the 880 images with NIH boxes.
+`NIH_METADATA_DIR` holds `Data_Entry_2017_v2020.csv`, `BBox_List_2017.csv`, `test_list.txt` and `train_val_list.txt` from NIH ChestX-ray14. The NIH images are read straight from the archives (the official ones, or copies on the Hugging Face Hub); only 32 x 32 thumbnails are kept, apart from the 880 images with NIH boxes.
 
 ## Licences
 
