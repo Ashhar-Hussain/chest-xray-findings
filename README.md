@@ -51,6 +51,12 @@ NIH's labels were mined from the radiology reports by a text program; ChestX-Det
 Report-mined labels are what most large chest X-ray datasets offer. Training on them is training on a second, noisier reader, so the noise is worth measuring before it is trusted.
 
 
+## Related work
+
+- NIH's own split of ChestX-ray14 keeps patients apart (its 28,008 train/val patients and 2,797 test patients share none); ChestX-Det drew images from both lists and split them again without patients.
+- NIH's labels were mined from reports. A radiologist who reviewed about 700 images found their positive predictive values mostly 10 to 30% lower than documented (Oakden-Rayner, Academic Radiology 2020), and Google re-labelled four findings with adjudicated radiologist panels (Majkowska et al., Radiology 2020). The table above measures the same gap on ChestX-Det's images, against a second team's boxes, for 10 findings.
+- The outside classifiers come from TorchXRayVision (Cohen et al., MIDL 2022).
+
 ## Data
 
 ChestX-Det: 3,578 frontal radiographs from NIH ChestX-ray14 (1024 x 1024, 8-bit), with 9,639 boxes and contours for 13 findings drawn by three board-certified radiologists, in the official split (train 3,025 images and 7,905 boxes; test 553 images and 1,734 boxes; 611 images have no finding). Images are read from the Hugging Face copy [`MedOtter/ChestX-Det`](https://huggingface.co/datasets/MedOtter/ChestX-Det) (annotations Apache-2.0, images from NIH ChestX-ray14).
