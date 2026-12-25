@@ -17,6 +17,7 @@ if [ ! -f results/chestxdet_to_nih.csv ]; then
   $PY -u scripts/map_to_nih.py --cache $CACHE --thumbs $CACHE/nih_test_thumbs.npz $CACHE/nih_trainval_thumbs.npz --meta $NIHMETA --out results/chestxdet_to_nih.csv
 fi
 [ -f results/patients_labels.json ] || $PY -u scripts/patients_and_labels.py --cache $CACHE --map results/chestxdet_to_nih.csv --out results/patients_labels.json --subsets results/subsets
+[ -f results/patient_memory.json ] || $PY -u scripts/patient_memory.py --cache $CACHE --map results/chestxdet_to_nih.csv --out results/patient_memory.json
 
 EV="$PY -u scripts/evaluate.py --cache $CACHE --detections results/test_detections.jsonl --patients results/chestxdet_to_nih.csv"
 [ -f results/test_metrics_by_patient.json ] || $EV --out results/test_metrics_by_patient.json
