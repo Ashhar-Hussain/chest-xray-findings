@@ -13,7 +13,6 @@ On the way it found two problems with the benchmark itself. **ChestX-Det's offic
 | Patients who also have training images | 379 | 0.346 (0.31-0.39) | 0.639 (0.61-0.67) | 0.834 (0.81-0.85) |
 | PA views | 375 | 0.309 (0.27-0.36) | 0.612 (0.58-0.65) | 0.826 (0.80-0.85) |
 | AP views | 178 | 0.316 (0.27-0.37) | 0.594 (0.54-0.64) | 0.788 (0.75-0.83) |
-<!-- PATIENT_SPLIT_ROW -->
 
 In brackets, 95% intervals from 1,000 bootstrap resamples of patients. mAP@0.5 is the mean over the 13 findings of the average precision at IoU 0.5; CPM is the mean sensitivity at 1/8 to 8 false positives per image, a box counting as found at IoU 0.3; the image AUC scores each image by the highest detection of each finding.
 
